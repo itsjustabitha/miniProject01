@@ -1,0 +1,16 @@
+{
+  "name": "mini-project-01",
+  "version": "1.0.0",
+  "description": "For a refresher - go to Mod 5 slides 19 and 20for MVC structure.",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "cartcompass.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

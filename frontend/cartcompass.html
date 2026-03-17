@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart Compass</title>
+
+    <!-- Bootstrap CSS framework for responsive layout and components -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons library for cart, search, and user icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- My custom stylesheet for Cart Compass branding and layout -->
+    <link rel="stylesheet" href="cartcompass.css">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <!-- min-vh-100 ensures the footer always stays at the bottom of the page -->
+
+    <header>
+        <!-- ========== PRIMARY NAVIGATION BAR ========== -->
+        <nav class="navbar navbar-expand-lg border-bottom" style="background-color: #0d09f3;">
+            <div class="container-fluid">
+
+                <!-- Brand/Logo - clicking this returns to the home page -->
+                <a class="navbar-brand fw-bold" href="#">Cart Compass</a>
+
+                <!-- Hamburger toggle button - only visible on mobile screens -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContents">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Collapsible nav content - collapses into hamburger on small screens -->
+                <div class="collapse navbar-collapse" id="navContents">
+
+                    <!-- Left side navigation links -->
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link active" href="#">Shop</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Pharmacy & Health</a></li>
+                    </ul>
+
+                    <!-- Centered search bar - searches for grocery products -->
+                    <form class="d-flex mx-auto col-12 col-lg-5 px-lg-3 my-2 my-lg-0" role="search">
+                        <div class="input-group">
+                            <input class="form-control" type="search" placeholder="Search products...">
+                            <button class="btn btn-outline-primary" type="submit">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Right side - Sign In dropdown and Cart icon -->
+                    <ul class="navbar-nav ms-auto d-flex align-items-center gap-3">
+
+                        <!-- Sign In dropdown menu -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#"
+                                data-bs-toggle="dropdown">
+                                <i class="bi bi-person-circle fs-4"></i> Sign In
+                            </a>
+                            <!-- Dropdown options for account management -->
+                            <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                                <!-- onclick calls goToSignIn() in cartcompass.js to navigate to signin.html -->
+                                <li><a class="dropdown-item fw-bold" href="#" onclick="goToSignIn()">Sign In</a></li>
+                                <li><a class="dropdown-item" href="#">Create Account</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="#">Orders</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- Shopping cart icon - opens the cart sidebar when clicked -->
+                        <li class="nav-item">
+                            <a class="nav-link position-relative" href="#" data-bs-toggle="offcanvas"
+                                data-bs-target="#cartSidebar">
+                                <i class="bi bi-cart3 fs-4"></i>
+                                <!-- Red badge shows number of items in cart - starts at 0 -->
+                                <span
+                                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                                    style="font-size: 0.6rem;">0</span>
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- ========== END PRIMARY NAVIGATION BAR ========== -->
+
+        <!-- ========== SECONDARY INFO BAR ========== -->
+        <!-- This bar sits below the main nav and provides quick access to store info and deals -->
+        <div class="secondary-bar px-3 py-2 d-flex justify-content-between align-items-center flex-wrap">
+
+            <!-- Left side - store location selector -->
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-geo-alt-fill"></i>
+                <span>Select Your Store</span>
+            </div>
+
+            <!-- Right side - quick links for deals, arrivals, store locator, and lists -->
+            <div class="d-flex gap-3 flex-wrap">
+                <a href="#" class="secondary-link">Weekly Deals</a>
+                <a href="#" class="secondary-link">New Arrivals</a>
+                <a href="#" class="secondary-link">Store Locator</a>
+                <a href="#" class="secondary-link">My Lists</a>
+            </div>
+
+        </div>
+        <!-- ========== END SECONDARY INFO BAR ========== -->
+    </header>
+
+    <br>
+    <!-- ========== GROCERY CATEGORY BOXES ========== -->
+    <!-- These boxes allow users to browse products by department -->
+    <div class="box-container">
+
+        <!-- ========== Pantry ========== -->
+        <div class="card">
+            <img src="https://www.simplyrecipes.com/thmb/SFw5xBp8G3yLRynZ_ml3JfRmNNc=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Simply-Recipes-Easy-Buttered-Noodles-LEAD-ce2dd0c70b4e47d283488314db425961.jpg"
+                class="card-img-top" alt="Pantry items">
+            <div class="card-body">
+                <h5 class="card-title">Pantry</h5>
+                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+                    card's content.</p>
+                <a href="#" class="btn btn-primary">Go somewhere</a>
+            </div>
+        </div>
+
+        <!-- ========== Dairy & Eggs ========== -->
+        <div class="card">
+            <img src="https://whisk.com/wp-content/uploads/2023/02/shutterstock_1679020255.jpg" class="card-img-top"
+                alt="Dairy and Eggs">
+            <div class="card-body">
+                <h5 class="card-title">Dairy & Eggs</h5>
+                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+                    card's content.</p>
+                <a href="#" class="btn btn-primary">Go somewhere</a>
+            </div>
+        </div>
+
+        <!-- ========== Produce ========== -->
+        <div class="card">
+            <img src="https://cdn.shopify.com/s/files/1/0445/1365/6985/files/fresh-vegetables.jpg?v=1638206015"
+                class="card-img-top" alt="Fresh produce">
+            <div class="card-body">
+                <h5 class="card-title">Produce</h5>
+                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+                    card's content.</p>
+                <a href="#" class="btn btn-primary">Go somewhere</a>
+            </div>
+        </div>
+
+        <!-- ========== Meat ========== -->
+        <div class="card">
+            <img src="https://www.foodrepublic.com/img/gallery/the-most-underrated-cut-of-meat-youre-not-eating-but-should-be/intro-1750863855.jpg"
+                class="card-img-top" alt="Fresh meat">
+            <div class="card-body">
+                <h5 class="card-title">Meat</h5>
+                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+                    card's content.</p>
+                <a href="#" class="btn btn-primary">Go somewhere</a>
+            </div>
+        </div>
+
+        <!-- ========== Seafood ========== -->
+        <div class="card">
+            <img src="https://metro.com/product_images/uploaded_images/istock-520490716.jpg" class="card-img-top"
+                alt="Fresh seafood">
+            <div class="card-body">
+                <h5 class="card-title">Seafood</h5>
+                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+                    card's content.</p>
+                <a href="#" class="btn btn-primary">Go somewhere</a>
+            </div>
+        </div>
+
+        <!-- ========== Bakery ========== -->
+        <div class="card">
+            <img src="https://images.squarespace-cdn.com/content/v1/68c83f3ff3dcae075c038431/cf15b2f0-bd85-4aa4-bb9b-1f7956e28b4f/31_Bread_Array_V1.png"
+                class="card-img-top" alt="Bakery items">
+            <div class="card-body">
+                <h5 class="card-title">Bakery</h5>
+                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+                    card's content.</p>
+                <a href="#" class="btn btn-primary">Go somewhere</a>
+            </div>
+        </div>
+
+        <!-- ========== Frozen Foods ========== -->
+        <div class="card">
+            <img src="https://mygentlefoods.com/cdn/shop/articles/Frozen_Meals.png?v=1739326341" class="card-img-top"
+                alt="Frozen foods">
+            <div class="card-body">
+                <h5 class="card-title">Frozen Foods</h5>
+                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+                    card's content.</p>
+                <a href="#" class="btn btn-primary">Go somewhere</a>
+            </div>
+        </div>
+
+        <!-- ========== Beverages ========== -->
+        <div class="card">
+            <img src="https://midaswellnesshub.com/wp-content/uploads/2025/12/571b3ecb0e3c4b0ab1d6723d72df48c0_1080w.jpg"
+                class="card-img-top" alt="Beverages">
+            <div class="card-body">
+                <h5 class="card-title">Beverages</h5>
+                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+                    card's content.</p>
+                <a href="#" class="btn btn-primary">Go somewhere</a>
+            </div>
+        </div>
+
+    </div>
+    <!-- ========== END GROCERY CATEGORY BOXES ========== -->
+    </main>
+
+    <!-- ========== BANNER SECTION ========== -->
+    <!-- Two promotional cards displayed side by side below the category boxes -->
+    <div class="banner-container">
+
+        <!-- Left card - Meal Prep promo -->
+        <div class="box1">
+            <h2>Meal Prepping Made Easy!</h2>
+            <p>Shop fresh ingredients for the week.</p>
+            <a href="#">Shop Now →</a>
+        </div>
+
+        <!-- Right card - BOGO Deal promo -->
+        <div class="box2">
+            <h2>Buy One Get One Free!</h2>
+            <p>Quick picks for faster meals.</p>
+            <a href="#">Shop & Save →</a>
+        </div>
+
+    </div>
+    <!-- ========== END BANNER SECTION ========== -->
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="mt-auto py-3 text-center" style="background-color: #0d09f3; color: #ffffff;">
+        <div class="container">
+            <!-- mt-auto pushes the footer to the bottom of the page -->
+            <span>&copy; 2026 Tabitha Miller. All rights reserved.</span>
+        </div>
+    </footer>
+    <!-- ========== END FOOTER ========== -->
+
+    <!-- Bootstrap JS bundle - required for dropdowns, offcanvas, and collapse to work -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- My custom JavaScript file - handles navigation and sign in logic -->
+    <script src="cartcompass.js"></script>
+
+    <!-- ========== CART SIDEBAR (OFFCANVAS) ========== -->
+    <!-- This panel slides in from the right when the cart icon is clicked -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartSidebar">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="fw-bold">Your Cart Compass</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <!-- Default empty state message - will update dynamically with JS later -->
+            <p class="text-muted">Your cart is currently empty.</p>
+            <button class="btn btn-primary w-100 mt-auto">Go to Checkout</button>
+        </div>
+    </div>
+    <!-- ========== END CART SIDEBAR ========== -->
+
+</body>
+</html>

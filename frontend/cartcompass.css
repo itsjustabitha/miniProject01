@@ -1,0 +1,185 @@
+/* ================================================
+   CART COMPASS - CUSTOM STYLESHEET
+   Author: Tabitha Miller
+   Purpose: Custom branding and layout styles
+   that work alongside Bootstrap
+   ================================================ */
+
+
+/* ========== WELCOME BANNER ========== */
+/* I created this custom class for my hero/welcome section
+   instead of overriding Bootstrap's .container class directly */
+.welcome-banner {
+    background-color: #0d09f3;
+    /* My primary brand blue */
+    font-family: 'Times New Roman', Times, serif;
+    /* Classic serif font for headings */
+    text-align: center;
+    /* Centers all text inside the banner */
+    border-radius: 8px;
+    /* Softens the corners of the banner */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    /* Adds a subtle drop shadow for depth */
+}
+
+/* ========== END WELCOME BANNER ========== */
+
+
+/* ========== PRIMARY NAVIGATION LINKS ========== */
+/* I styled all nav links to be white so they are
+   visible against my dark blue navbar background */
+.navbar .nav-link {
+    color: #ffffff !important;
+    /* White text - !important overrides Bootstrap default */
+    font-weight: 500;
+    /* Medium weight for readability */
+}
+
+/* When a user hovers over a nav link, I highlight it
+   with a white background so it stands out clearly */
+.navbar .nav-link:hover {
+    color: #4b49df !important;
+    /* Deep blue text on hover for contrast */
+    background-color: white;
+    /* White background creates the highlight effect */
+    border-radius: 5px;
+    /* Rounded corners on the highlight box */
+    padding: 4px 8px;
+    /* Small padding so the highlight has breathing room */
+}
+
+/* I styled the Cart Compass brand name separately
+   to make sure it stays white at all times */
+.navbar-brand.fw-bold {
+    color: #ffffff !important;
+    /* White - !important overrides Bootstrap default */
+}
+
+/* ========== END PRIMARY NAVIGATION LINKS ========== */
+
+
+/* ========== SEARCH BAR CENTERING ========== */
+/* On desktop screens only, I used absolute positioning
+   to perfectly center the search bar in the navbar */
+@media (min-width: 992px) {
+
+    /* This only applies on screens 992px wide and above (desktop) */
+    .mx-auto {
+        position: absolute;
+        /* Pulls the search bar out of normal flow */
+        left: 50%;
+        /* Moves the left edge to the center of the screen */
+        transform: translateX(-50%);
+        /* Shifts it back left by half its own width - true center */
+        width: 40%;
+        /* Search bar takes up 40% of the navbar width */
+    }
+}
+
+/* ========== END SEARCH BAR CENTERING ========== */
+
+
+/* ========== SECONDARY INFO BAR ========== */
+/* This is the bar that sits below my main navbar.
+   It shows the store selector and quick links */
+.secondary-bar {
+    background-color: #4aa6db;
+    /* Lighter blue to differentiate from the main navbar */
+    color: white;
+    /* White text for readability */
+    font-size: 0.85rem;
+    /* Slightly smaller text than the main nav */
+    width: 100%;
+    /* Stretches the full width of the screen */
+}
+
+/* Styles for the clickable links inside the secondary bar */
+.secondary-link {
+    color: white;
+    /* White text to match the bar */
+    text-decoration: none;
+    /* Removes the default underline from links */
+    font-weight: 500;
+    /* Medium weight for readability */
+}
+
+/* Hover effect for secondary bar links */
+.secondary-link:hover {
+    text-decoration: underline;
+    /* Underline appears on hover to signal it's clickable */
+    color: #e3f2fd;
+    /* Very light blue tint on hover */
+}
+
+/* ========== END SECONDARY INFO BAR ========== */
+
+
+/* ========== GROCERY CATEGORY BOXES ========== */
+/* This is the container that wraps all 8 grocery
+   category boxes on my home page */
+.box-container {
+    width: 89%;
+    margin: 0 auto;
+    height: 500px;
+    display: flex;  /* Flexbox lets me arrange the boxes in a row */
+    justify-content: flex-start;     /* Cards start from the left */
+    flex-wrap: nowrap;               /* Forces all cards in ONE row */
+    gap: 15px; /* Adds space between each box */
+    padding: 20px; /* Adds space inside the container */
+    background-color: #0d09f3; /* My primary brand blue background */
+    border: 2px solid black; /* Black border around the entire container */
+    border-radius: 8px; /* Softens the corners of the container */
+    overflow-x: auto;                /* Adds vertical scrollbar when content overflows */
+}
+
+
+/* ========== GROCERY CATEGORY CARDS ========== */
+
+.card {
+    min-width: 280px;                /* Fixed minimum width for each card */
+    max-width: 280px;                /* Locks the width so all cards are equal */
+    height: 420px;                   /* Same height for all cards */
+    flex-shrink: 0;                  /* Prevents cards from squishing */
+    padding: 10px;
+    border: 2px solid black;
+    border-radius: 8px;
+}
+
+/* Wrapper that holds both boxes side by side */
+.banner-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px;
+}
+
+.box1 {
+    width: 60%;
+    height: 300px;
+    position: relative;
+    display: inline-block;
+    background-color: rgb(139, 198, 243);
+    border-color: black;
+    border-radius: 10px;
+}
+
+.box2 {
+    width: 30%;
+    height: 300px;
+    display: inline-block;
+    background-color: rgb(88, 177, 246);
+    ;
+    border-color: black;
+    border-radius: 10px;
+}
+
+
+/* Styles for each individual grocery category box */
+/*.box {
+ /*   background-color: #51c5e9;       /* Light blue background for each box */
+/*  border: 2px solid black;         /* Black border around each individual box */
+/* padding: 20px 40px;              /* Top/bottom 20px, left/right 40px padding */
+/* font-family: 'Times New Roman', Times, serif; /* Matching serif font from welcome banner */
+/*  color: white;                    /* White text inside each box */
+/*}
+/* ========== END GROCERY CATEGORY BOXES ========== */
